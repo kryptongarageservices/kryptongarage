@@ -303,3 +303,5 @@ footer .script{color:#a9c68c}
 .gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .gal figcaption{padding:10px 12px;font-size:14px}
 .bench-h{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--amber-l);margin:22px 0 0}
+
+.flinks{line-height:2.1}.flinks a{white-space:nowrap}
