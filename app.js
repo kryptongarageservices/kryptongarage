@@ -1,3 +1,4 @@
-(function(){var r=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;if(r)return;
-document.querySelectorAll('.stats b').forEach(function(el){var m=el.textContent.match(/^(\d[\d,]*)(.*)$/);if(!m||el.textContent.indexOf('/')>-1)return;var end=parseInt(m[1].replace(/,/g,''),10),suf=m[2],done=false;
-var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting||done)return;done=true;var t0=null;(function f(t){if(done===2)return;t0=t0||t;var p=Math.max(0,Math.min((t-t0)/1400,1)),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-IN')+suf;if(p<1)requestAnimationFrame(f)})(performance.now());setTimeout(function(){done=2;el.textContent=end.toLocaleString('en-IN')+suf},1600)},{threshold:.6});io.observe(el)})})();
+(function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+/* The real numbers always stay on the page, so Google never reads a half-counted figure. */
+document.querySelectorAll('.stats b').forEach(function(el,i){if(!el.animate||!window.IntersectionObserver)return;
+var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();el.animate([{transform:'translateY(14px) scale(.8)',opacity:.2},{transform:'translateY(-3px) scale(1.08)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:800,delay:i*110,easing:'ease-out',fill:'backwards'})},{threshold:.6});io.observe(el)})})();

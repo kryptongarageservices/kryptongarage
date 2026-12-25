@@ -1,0 +1,23 @@
+# Tells Bing and other IndexNow search engines when pages change. Free. Google does not use this.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['*.html', 'sitemap.xml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the site to update
+        run: sleep 120
+      - name: Send the sitemap pages
+        run: |
+          KEY=0c65276b13e0922c9e3e6ec9894b7faa
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s --arg k "$KEY" '{host:"kryptongarage.in",key:$k,keyLocation:("https://kryptongarage.in/"+$k+".txt"),urlList:.}' > body.json
+          code=$(curl -s -o out.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow)
+          echo "IndexNow answered $code for $(jq '.urlList|length' body.json) pages"; cat out.txt
+          [ "$code" = 200 ] || [ "$code" = 202 ]
