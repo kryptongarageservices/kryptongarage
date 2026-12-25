@@ -305,3 +305,5 @@ footer .script{color:#a9c68c}
 .bench-h{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--amber-l);margin:22px 0 0}
 
 .flinks{line-height:2.1}.flinks a{white-space:nowrap}
+
+.rates{width:100%;max-width:520px;border-collapse:collapse;margin:18px 0;background:var(--c)}.rates th,.rates td{padding:13px 16px;border:1px solid var(--ln);text-align:left;color:var(--t)}.rates tbody th{font-weight:500}.rates td{color:var(--amber-l);font-weight:700;white-space:nowrap}.rates thead th{color:var(--m);font-size:.9em}
